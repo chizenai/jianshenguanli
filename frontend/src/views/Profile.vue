@@ -78,7 +78,7 @@
                   />
                 </el-form-item>
                 <el-form-item>
-                  <el-button type="primary" :loading="recording" @click="addBodyRecord">
+                  <el-button type="primary" :loading="recording" @click="handleAddBodyRecord">
                     记录
                   </el-button>
                 </el-form-item>
@@ -128,7 +128,11 @@ import { ref, computed, onMounted, watch, nextTick } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useUserStore } from '@/stores/user'
 import { updateUser } from '@/api/auth'
-import { addBodyRecord, getRecentBodyRecords, getLatestBodyRecord } from '@/api/record'
+import { 
+  addBodyRecord as apiAddBodyRecord, 
+  getRecentBodyRecords, 
+  getLatestBodyRecord 
+} from '@/api/record'
 import * as echarts from 'echarts'
 
 const userStore = useUserStore()
@@ -212,14 +216,14 @@ async function saveProfile() {
   }
 }
 
-async function addBodyRecord() {
+async function handleAddBodyRecord() {
   if (!recordForm.value.height || !recordForm.value.weight) {
     ElMessage.warning('请填写身高和体重')
     return
   }
   recording.value = true
   try {
-    await addBodyRecord({
+    await apiAddBodyRecord({
       height: recordForm.value.height,
       weight: recordForm.value.weight
     })
