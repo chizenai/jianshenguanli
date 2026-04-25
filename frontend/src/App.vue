@@ -107,7 +107,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useUserStore } from '@/stores/user'
 import { useThemeStore } from '@/stores/theme'
@@ -119,6 +119,14 @@ const themeStore = useThemeStore()
 
 const activeMenu = computed(() => {
   return route.path
+})
+
+onMounted(() => {
+  if (userStore.isLoggedIn) {
+    userStore.fetchUserInfo().catch(() => {
+      router.push('/login')
+    })
+  }
 })
 
 function handleDropdownCommand(command) {
